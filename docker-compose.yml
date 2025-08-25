@@ -1,0 +1,18 @@
+version: '3.7'
+
+services:
+  hbase:
+    image: harisekhon/hbase
+    container_name: hbase
+    ports:
+      # Mapeamento de portas para acesso externo
+      - "2181:2181"   # Zookeeper
+      - "8080:8080"   # REST Server
+      - "9090:9090"   # Thrift Server (usado pelo Python HappyBase)
+      - "16010:16010" # HBase Master UI (para visualizar no navegador)
+    hostname: hbase
+    environment:
+      - HBASE_CONF_hbase_master_port=16000
+      - HBASE_CONF_hbase_master_info_port=16010
+      - HBASE_CONF_hbase_regionserver_port=16020
+      - HBASE_CONF_hbase_regionserver_info_port=16030
